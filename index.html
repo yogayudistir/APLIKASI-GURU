@@ -4,235 +4,340 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplikasi Guru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{margin:0;background:#f4f6f8;color:#222}
-#loginPage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px}
-#loginPage h1{font-size:22px;margin:0}
-#loginPage p{color:#666;margin:0;font-size:14px;text-align:center;max-width:300px}
-#loginBtn{display:flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid #dadce0;border-radius:8px;background:#fff;font-size:15px;cursor:pointer;font-weight:500}
-#loginBtn:hover{background:#f8f9fa}
-#loginBtn svg{width:20px;height:20px}
-#appPage{display:none;max-width:960px;margin:0 auto;padding:12px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:8px}
-h1{font-size:20px;margin:0}
-.user{font-size:12px;color:#666;display:flex;align-items:center;gap:8px}
-.user button{font-size:12px;color:#c5221f;border:none;background:none;cursor:pointer;padding:0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{flex:1;min-width:100px;padding:10px 6px;border:1px solid #cfd8dc;background:#fff;border-radius:8px;font-size:14px;cursor:pointer}
-.tabs button.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
-.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:12px;margin-bottom:14px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
-label{font-size:12px;display:block;color:#555;margin-bottom:2px}
-select,input{padding:8px;border:1px solid #cfd8dc;border-radius:6px;font-size:14px;min-width:120px;max-width:100%}
-.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee}
-.row.perilaku{grid-template-columns:1fr 100px 60px 1fr}
-.nama{font-size:14px;overflow-wrap:anywhere}
-.save{padding:10px 18px;background:#1a73e8;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;margin-top:10px}
-.save:hover{background:#1557b0}
-.save:disabled{background:#9e9e9e;cursor:not-allowed}
-.msg{font-size:14px;margin:8px 0;min-height:20px;font-weight:bold}
-.ok{color:#0b8043}.er{color:#c5221f}
-.hide{display:none}
-.tblwrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
-th,td{border:1px solid #ddd;padding:6px 8px;text-align:center}
-th{background:#eef3f8}td.l{text-align:left}
-@media(max-width:520px){.row{grid-template-columns:1fr 90px}.row.perilaku{grid-template-columns:1fr 90px 52px 1fr}}
+:root{--navy:#1E3A5F;--navy-dark:#152B47;--navy-light:#2A4E7A;--green:#2ECC8A;--green-dark:#25B377;--bg:#F5F7FA;--white:#FFFFFF;--text:#1A2332;--muted:#6B7A8D;--border:#E2E8F0;--red:#E05454;--amber:#F59E0B;--blue:#3B82F6;--sw:240px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+#loginPage{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%)}
+.lcard{background:var(--white);border-radius:16px;padding:48px 40px;width:100%;max-width:400px;text-align:center}
+.llogo{width:52px;height:52px;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:22px;color:var(--white);font-weight:600}
+.lcard h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lcard p{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.6}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border:1.5px solid var(--border);border-radius:10px;background:var(--white);font-size:15px;font-weight:500;cursor:pointer;transition:background .15s;font-family:inherit}
+.gbtn:hover{background:#F8FAFC}
+.gbtn svg{width:20px;height:20px;flex-shrink:0}
+#lmsg{margin-top:14px;font-size:13px;min-height:18px;color:var(--muted)}
+#appPage{display:none}
+.sidebar{position:fixed;top:0;left:0;width:var(--sw);height:100vh;background:var(--navy);display:flex;flex-direction:column;z-index:100;transition:transform .25s}
+.shead{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.shead span{font-size:16px;font-weight:600;color:var(--white);display:block}
+.shead small{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;display:block}
+.snav{flex:1;padding:12px 0;overflow-y:auto}
+.ni{display:flex;align-items:center;gap:12px;padding:11px 20px;color:rgba(255,255,255,.6);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;border-left:3px solid transparent}
+.ni:hover{color:var(--white);background:rgba(255,255,255,.07)}
+.ni.on{color:var(--white);background:rgba(255,255,255,.1);border-left-color:var(--green)}
+.ni svg{width:18px;height:18px;flex-shrink:0;opacity:.75}
+.ni.on svg{opacity:1}
+.sfoot{padding:16px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.urow{display:flex;align-items:center;gap:10px}
+.uav{width:34px;height:34px;border-radius:50%;background:var(--navy-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--white);flex-shrink:0}
+.uname{font-size:12px;color:rgba(255,255,255,.75);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blogt{background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:13px;padding:4px}
+.blogt:hover{color:rgba(255,255,255,.8)}
+.main{margin-left:var(--sw);min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.bmenu{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--text)}
+.tsel{display:flex;align-items:center;gap:10px;flex:1;flex-wrap:wrap}
+.tsel label{font-size:12px;color:var(--muted)}
+.tsel select,.tsel input[type=date]{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;color:var(--text);background:var(--white)}
+.cnt{padding:24px;flex:1}
+.pg{display:none}.pg.on{display:block}
+.ptitle{font-size:18px;font-weight:600;margin-bottom:18px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ctitle{font-size:12px;font-weight:600;color:var(--muted)}
+.arow{display:grid;grid-template-columns:1fr 192px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.arow:last-child{border-bottom:none}
+.nm{font-size:14px}
+.abtns{display:flex;gap:5px}
+.ab{padding:6px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;background:var(--white);color:var(--muted);transition:all .12s}
+.ab.sH{background:#ECFDF5;border-color:#22C55E;color:#15803D}
+.ab.sS{background:#FFF7ED;border-color:var(--amber);color:#92400E}
+.ab.sI{background:#EFF6FF;border-color:var(--blue);color:#1D4ED8}
+.ab.sA{background:#FEF2F2;border-color:var(--red);color:#991B1B}
+.nrow{display:grid;grid-template-columns:1fr 110px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:12px}
+.nrow:last-child{border-bottom:none}
+.nrow input{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;width:100%;text-align:center}
+.nrow input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.1)}
+.prow{display:grid;grid-template-columns:1fr 110px 68px 1fr;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px}
+.prow:last-child{border-bottom:none}
+.prow select,.prow input{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;width:100%}
+.frow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:12px;color:var(--muted);font-weight:500}
+.fg select,.fg input{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;min-width:160px}
+.btn{padding:10px 20px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.bp{background:var(--navy);color:var(--white)}.bp:hover{background:var(--navy-dark)}.bp:disabled{background:#94A3B8;cursor:not-allowed}
+.bg{background:var(--green);color:var(--white)}.bg:hover{background:var(--green-dark)}
+.bs{background:var(--white);color:var(--text);border:1px solid var(--border)}.bs:hover{background:#F8FAFC}
+.brow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.mb{padding:10px 16px;border-radius:9px;font-size:13px;font-weight:500;margin-bottom:16px;display:none}
+.mb.ok{background:#ECFDF5;color:#15803D;display:block}
+.mb.er{background:#FEF2F2;color:#991B1B;display:block}
+.mb.inf{background:#EFF6FF;color:#1D4ED8;display:block}
+.rtbl{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.rtbl th{background:#F8FAFC;padding:10px 12px;text-align:center;font-weight:600;font-size:12px;color:var(--muted);border-bottom:2px solid var(--border)}
+.rtbl td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--border)}
+.rtbl td.l{text-align:left}.rtbl tr:last-child td{border-bottom:none}.rtbl tr:hover td{background:#F8FAFC}
+.bdg{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:500}
+.bh{background:#ECFDF5;color:#15803D}.bw{background:#FFF7ED;color:#92400E}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .ov.show{display:block}.main{margin-left:0}.bmenu{display:flex}
+  .cnt{padding:14px}
+  .arow{grid-template-columns:1fr;gap:8px}
+  .prow{grid-template-columns:1fr 1fr;gap:8px}
+  .prow input[type=text]{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
-
 <div id="loginPage">
-  <svg width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a73e8"/><text x="24" y="32" text-anchor="middle" font-size="22" fill="white" font-family="Arial">G</text></svg>
-  <h1>Aplikasi Guru</h1>
-  <p>Silakan login dengan akun Google Anda untuk melanjutkan</p>
-  <button id="loginBtn" onclick="loginGoogle()">
-    <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-    Login dengan Google
-  </button>
-  <div id="loginMsg" class="msg"></div>
+  <div class="lcard">
+    <div class="llogo">G</div>
+    <h1>Aplikasi Guru</h1>
+    <p>Absensi, nilai, dan catatan perilaku siswa dalam satu halaman</p>
+    <button class="gbtn" onclick="loginGoogle()">
+      <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      Masuk dengan Google
+    </button>
+    <div id="lmsg"></div>
+  </div>
 </div>
 
 <div id="appPage">
-  <div class="topbar">
-    <h1>Aplikasi Guru</h1>
-    <div class="user"><span id="userEmail"></span><button onclick="logout()">Keluar</button></div>
-  </div>
-  <div class="tabs">
-    <button id="tAbsen" onclick="showTab('absen')">Absensi</button>
-    <button id="tNilai" onclick="showTab('nilai')">Nilai</button>
-    <button id="tPerilaku" onclick="showTab('perilaku')">Perilaku</button>
-    <button id="tRekap" onclick="showTab('rekap')">Rekap</button>
-  </div>
-  <div class="bar">
-    <div><label>Kelas</label><select id="selKelas" onchange="muatSiswa()"></select></div>
-    <div id="wrapTgl"><label>Tanggal</label><input type="date" id="inpTanggal"></div>
-    <div id="wrapNilai" class="hide">
-      <div><label>Jenis</label><select id="selJenis"><option>Ulangan Harian</option><option>Tugas</option></select></div>
-      <div><label>Keterangan</label><input type="text" id="inpKet" placeholder="mis. UH 1 - bab 1"></div>
+  <div class="ov" id="ov" onclick="closeSb()"></div>
+  <aside class="sidebar" id="sb">
+    <div class="shead"><span>Aplikasi Guru</span><small id="sbKelas">— pilih kelas</small></div>
+    <nav class="snav">
+      <div class="ni on" onclick="showPg('absen')" id="nAbsen">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/></svg>Absensi
+      </div>
+      <div class="ni" onclick="showPg('nilai')" id="nNilai">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>Nilai
+      </div>
+      <div class="ni" onclick="showPg('perilaku')" id="nPerilaku">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>Perilaku
+      </div>
+      <div class="ni" onclick="showPg('rekap')" id="nRekap">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Rekap
+      </div>
+    </nav>
+    <div class="sfoot">
+      <div class="urow">
+        <div class="uav" id="uav">?</div>
+        <div class="uname" id="uname">—</div>
+        <button class="blogt" onclick="logout()" title="Keluar">✕</button>
+      </div>
     </div>
-    <div id="wrapRekap" class="hide">
-      <div><label>Dari</label><input type="date" id="inpDari"></div>
-      <div><label>Sampai</label><input type="date" id="inpSampai"></div>
-      <div><button onclick="muatRekap()">Tampilkan</button></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="bmenu" onclick="openSb()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="tsel">
+        <div style="display:flex;align-items:center;gap:6px">
+          <label>Kelas</label><select id="selKelas" onchange="muatSiswa()"></select>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <label>Tanggal</label><input type="date" id="inpTgl">
+        </div>
+      </div>
+    </header>
+
+    <div class="cnt">
+      <div class="mb" id="msgBar"></div>
+
+      <div class="pg on" id="pgAbsen">
+        <div class="ptitle">Absensi</div>
+        <div class="card">
+          <div class="ch"><span class="ctitle">Ketuk status untuk tiap siswa</span></div>
+          <div id="rowsAbsen"></div>
+          <div class="brow">
+            <button class="btn bp" onclick="simpanAbsen(this)">Simpan absensi</button>
+            <button class="btn bs" onclick="semuaH()">Tandai semua hadir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgNilai">
+        <div class="ptitle">Nilai</div>
+        <div class="card">
+          <div class="frow">
+            <div class="fg"><label>Jenis penilaian</label><select id="selJenis"><option>Ulangan Harian</option><option>Tugas</option></select></div>
+            <div class="fg"><label>Keterangan</label><input type="text" id="inpKet" placeholder="mis. UH 1 — Bilangan bulat"></div>
+          </div>
+          <div id="rowsNilai"></div>
+          <div class="brow"><button class="btn bp" onclick="simpanNilai(this)">Simpan nilai</button></div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgPerilaku">
+        <div class="ptitle">Catatan perilaku</div>
+        <div class="card">
+          <div class="ch"><span class="ctitle">Isi hanya siswa yang perlu dicatat — baris kosong dilewati otomatis</span></div>
+          <div id="rowsPerilaku"></div>
+          <div class="brow"><button class="btn bp" onclick="simpanPerilaku(this)">Simpan catatan</button></div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgRekap">
+        <div class="ptitle">Rekap semester</div>
+        <div class="card">
+          <div class="frow">
+            <div class="fg"><label>Dari tanggal</label><input type="date" id="inpDari"></div>
+            <div class="fg"><label>Sampai tanggal</label><input type="date" id="inpSampai"></div>
+            <div class="fg" style="justify-content:flex-end"><label>&nbsp;</label><button class="btn bp" onclick="muatRekap()">Tampilkan rekap</button></div>
+          </div>
+          <div class="brow" style="margin-top:0;margin-bottom:16px">
+            <button class="btn bg" onclick="kirimEmail(this)">Kirim rekap ke email saya</button>
+          </div>
+          <div style="overflow-x:auto"><table class="rtbl" id="tblRekap"></table></div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="msg" id="msg"></div>
-  <section id="secAbsen" class="card"><div id="rowsAbsen"></div><button class="save" onclick="simpanAbsen(this)">Simpan absensi</button></section>
-  <section id="secNilai" class="card hide"><div id="rowsNilai"></div><button class="save" onclick="simpanNilai(this)">Simpan nilai</button></section>
-  <section id="secPerilaku" class="card hide"><div id="rowsPerilaku"></div><button class="save" onclick="simpanPerilaku(this)">Simpan perilaku</button></section>
-  <section id="secRekap" class="card hide"><div class="tblwrap"><table id="tblRekap"></table></div></section>
 </div>
 
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script>
-var API_URL = 'https://script.google.com/macros/s/AKfycbxf9vJEkcnhDZJXyeA-eYn2-RAVXNyrQJ173LXU-L5HU4KjTncGKgAYXtKAKmSj3uHuTw/exec';
-var CLIENT_ID = '905942764643-a486lj3cjokhe90dujiqkg5pnensnq40.apps.googleusercontent.com';
-var accessToken = null;
-var siswa = [];
-
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function pesan(t,err){ var m=$('msg'); m.textContent=t; m.className='msg '+(err?'er':'ok'); }
-function pesanLogin(t,err){ var m=$('loginMsg'); m.textContent=t; m.className='msg '+(err?'er':'ok'); }
-
+var API_URL='https://script.google.com/macros/s/AKfycbxf9vJEkcnhDZJXyeA-eYn2-RAVXNyrQJ173LXU-L5HU4KjTncGKgAYXtKAKmSj3uHuTw/exec';
+var CLIENT_ID='905942764643-a486lj3cjokhe90dujiqkg5pnensnq40.apps.googleusercontent.com';
+var tok=null,uem='',siswa=[];
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function pesan(t,tp){var b=$('msgBar');b.textContent=t;b.className='mb '+(tp||'ok');clearTimeout(b._t);b._t=setTimeout(function(){b.className='mb';},4000);}
 function loginGoogle(){
-  pesanLogin('Memuat...');
-  google.accounts.oauth2.initTokenClient({
-    client_id: CLIENT_ID,
-    scope: 'email profile',
-    callback: function(resp){
-      if (resp.error){ pesanLogin('Login gagal: '+resp.error, true); return; }
-      accessToken = resp.access_token;
-      localStorage.setItem('guru_token', accessToken);
-      mulaiApp();
-    }
+  $('lmsg').textContent='Memuat...';
+  google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'email profile',
+    callback:function(r){if(r.error){$('lmsg').textContent='Gagal: '+r.error;$('lmsg').style.color='#E05454';return;}
+      tok=r.access_token;localStorage.setItem('gt',tok);mulaiApp();}
   }).requestAccessToken();
 }
-
-function logout(){
-  accessToken = null;
-  localStorage.removeItem('guru_token');
-  $('appPage').style.display='none';
-  $('loginPage').style.display='flex';
-}
-
+function logout(){tok=null;localStorage.removeItem('gt');$('appPage').style.display='none';$('loginPage').style.display='flex';}
 function mulaiApp(){
   api('ping').then(function(r){
-    $('loginPage').style.display='none';
-    $('appPage').style.display='block';
-    $('userEmail').textContent = r.email || '';
-    $('inpTanggal').value = new Date().toISOString().slice(0,10);
-    muatKelas();
-    showTab('absen');
-  }).catch(function(e){ pesanLogin(e.message, true); });
+    uem=r.email||'';
+    $('loginPage').style.display='none';$('appPage').style.display='block';
+    $('uname').textContent=uem;$('uav').textContent=uem.charAt(0).toUpperCase();
+    $('inpTgl').value=new Date().toISOString().slice(0,10);
+    muatKelas();showPg('absen');
+  }).catch(function(e){$('lmsg').textContent=e.message;$('lmsg').style.color='#E05454';});
 }
-
-function api(action, body){
-  var url = API_URL + '?action=' + action + '&token=' + encodeURIComponent(accessToken||'');
-  var opts = { method: 'GET' };
-  if (body){ opts.method='POST'; opts.body=JSON.stringify(Object.assign({token:accessToken},body)); opts.headers={'Content-Type':'application/json'}; url=API_URL; }
-  return fetch(url, opts).then(function(r){ return r.json(); }).then(function(j){
-    if (!j.ok) throw new Error(j.error||'Error dari server');
-    return j.data;
-  });
+function api(action,body){
+  var sep=API_URL.includes('?')?'&':'?';
+  var url=API_URL+sep+'action='+action+'&token='+encodeURIComponent(tok||'');
+  var opts={method:'GET'};
+  if(body){opts.method='POST';opts.body=JSON.stringify(Object.assign({token:tok},body));opts.headers={'Content-Type':'application/json'};url=API_URL;}
+  return fetch(url,opts).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.error||'Error server');return j.data;});
 }
-
 function muatKelas(){
   api('getKelas').then(function(ks){
-    var s=$('selKelas'); s.innerHTML='';
-    ks.forEach(function(k){ var o=document.createElement('option'); o.textContent=k; s.appendChild(o); });
-    if(ks.length) muatSiswa(); else pesan('Belum ada data siswa di sheet SISWA.',true);
-  });
+    var s=$('selKelas');s.innerHTML='';
+    ks.forEach(function(k){var o=document.createElement('option');o.textContent=k;s.appendChild(o);});
+    if(ks.length)muatSiswa();else pesan('Belum ada data siswa di sheet SISWA','er');
+  }).catch(function(e){pesan(e.message,'er');});
 }
-
 function muatSiswa(){
-  var k=$('selKelas').value; if(!k) return;
-  pesan('Memuat siswa...');
+  var k=$('selKelas').value;if(!k)return;
+  $('sbKelas').textContent=k;
   api('getSiswa&kelas='+encodeURIComponent(k)).then(function(list){
-    siswa=list; bangunBaris(); pesan(list.length+' siswa dimuat');
-  });
+    siswa=list;bangunBaris();pesan(list.length+' siswa — kelas '+k);
+  }).catch(function(e){pesan(e.message,'er');});
 }
-
-function barisNama(s){ var d=document.createElement('div'); d.className='nama'; d.textContent=s.nama; return d; }
-
 function bangunBaris(){
   var a=$('rowsAbsen'),n=$('rowsNilai'),p=$('rowsPerilaku');
   a.innerHTML=n.innerHTML=p.innerHTML='';
-  siswa.forEach(function(s){
-    var r=document.createElement('div'); r.className='row';
-    r.appendChild(barisNama(s));
-    var st=document.createElement('select'); st.className='st';
-    ['H','S','I','A'].forEach(function(o){ var op=document.createElement('option'); op.textContent=o; st.appendChild(op); });
-    r.appendChild(st); a.appendChild(r);
-    var r2=document.createElement('div'); r2.className='row';
-    r2.appendChild(barisNama(s));
-    var ip=document.createElement('input'); ip.type='number'; ip.min=0; ip.max=100; ip.step='1'; ip.placeholder='0-100'; ip.className='nl';
-    r2.appendChild(ip); n.appendChild(r2);
-    var r3=document.createElement('div'); r3.className='row perilaku';
-    r3.appendChild(barisNama(s));
-    var kat=document.createElement('select'); kat.className='pk';
-    ['-','Positif','Negatif'].forEach(function(o){ var op=document.createElement('option'); op.textContent=o; kat.appendChild(op); });
-    var po=document.createElement('input'); po.type='number'; po.step='1'; po.placeholder='poin'; po.className='pp';
-    var ct=document.createElement('input'); ct.type='text'; ct.placeholder='catatan'; ct.className='pc';
-    r3.appendChild(kat); r3.appendChild(po); r3.appendChild(ct); p.appendChild(r3);
+  siswa.forEach(function(s,i){
+    var r=document.createElement('div');r.className='arow';
+    var nm=document.createElement('div');nm.className='nm';nm.textContent=s.nama;r.appendChild(nm);
+    var bs=document.createElement('div');bs.className='abtns';
+    ['H','S','I','A'].forEach(function(st){
+      var b=document.createElement('button');b.className='ab';b.textContent=st;b.dataset.st=st;b.dataset.i=i;
+      if(st==='H')b.classList.add('sH');
+      b.onclick=function(){setSt(i,st);};bs.appendChild(b);
+    });
+    r.appendChild(bs);a.appendChild(r);
+    var r2=document.createElement('div');r2.className='nrow';
+    var nm2=document.createElement('div');nm2.className='nm';nm2.textContent=s.nama;r2.appendChild(nm2);
+    var ip=document.createElement('input');ip.type='number';ip.min=0;ip.max=100;ip.step='1';ip.placeholder='—';ip.className='nl';r2.appendChild(ip);n.appendChild(r2);
+    var r3=document.createElement('div');r3.className='prow';
+    var nm3=document.createElement('div');nm3.className='nm';nm3.textContent=s.nama;r3.appendChild(nm3);
+    var kat=document.createElement('select');kat.className='pk';
+    ['-','Positif','Negatif'].forEach(function(o){var op=document.createElement('option');op.textContent=o;kat.appendChild(op);});
+    var po=document.createElement('input');po.type='number';po.step='1';po.placeholder='poin';po.className='pp';
+    var ct=document.createElement('input');ct.type='text';ct.placeholder='catatan singkat';ct.className='pc';
+    r3.appendChild(kat);r3.appendChild(po);r3.appendChild(ct);p.appendChild(r3);
   });
 }
-
-function showTab(t){
-  ['absen','nilai','perilaku','rekap'].forEach(function(k){
-    var cap=k.charAt(0).toUpperCase()+k.slice(1);
-    $(('sec'+cap)).classList.toggle('hide',k!==t);
-    $('t'+cap).classList.toggle('active',k===t);
+function setSt(idx,st){
+  var rows=$('rowsAbsen').querySelectorAll('.arow');
+  rows[idx].querySelectorAll('.ab').forEach(function(b){b.className='ab';});
+  var t=Array.from(rows[idx].querySelectorAll('.ab')).find(function(b){return b.dataset.st===st;});
+  if(t)t.classList.add('s'+st);
+}
+function semuaH(){siswa.forEach(function(_,i){setSt(i,'H');});pesan('Semua siswa ditandai hadir');}
+function getStts(){
+  var rows=$('rowsAbsen').querySelectorAll('.arow');
+  return siswa.map(function(s,i){
+    var sel=rows[i].querySelector('.ab.sH,.ab.sS,.ab.sI,.ab.sA');
+    return {nis:s.nis,nama:s.nama,status:sel?sel.dataset.st:'H'};
   });
-  $('wrapNilai').classList.toggle('hide',t!=='nilai');
-  $('wrapRekap').classList.toggle('hide',t!=='rekap');
-  $('wrapTgl').classList.toggle('hide',t==='rekap');
-  pesan('');
 }
-
-function kirim(action, payload, btn){
-  btn.disabled=true; pesan('Menyimpan...');
-  api(action, payload).then(function(r){ btn.disabled=false; pesan(r); })
-    .catch(function(e){ btn.disabled=false; pesan(e.message,true); });
+function kirim(action,payload,btn){
+  if(btn)btn.disabled=true;
+  api(action,payload).then(function(r){if(btn)btn.disabled=false;pesan(r);})
+    .catch(function(e){if(btn)btn.disabled=false;pesan(e.message,'er');});
 }
-
-function simpanAbsen(btn){
-  var sts=document.querySelectorAll('#rowsAbsen .st');
-  kirim('saveAbsen',{action:'saveAbsen',tanggal:$('inpTanggal').value,kelas:$('selKelas').value,
-    items:siswa.map(function(s,i){return{nis:s.nis,nama:s.nama,status:sts[i]?sts[i].value:'H'};})},btn);
-}
+function simpanAbsen(btn){kirim('saveAbsen',{action:'saveAbsen',tanggal:$('inpTgl').value,kelas:$('selKelas').value,items:getStts()},btn);}
 function simpanNilai(btn){
-  var nls=document.querySelectorAll('#rowsNilai .nl');
-  kirim('saveNilai',{action:'saveNilai',tanggal:$('inpTanggal').value,kelas:$('selKelas').value,
-    jenis:$('selJenis').value,keterangan:$('inpKet').value,
-    items:siswa.map(function(s,i){return{nis:s.nis,nama:s.nama,nilai:nls[i]?nls[i].value:''};})},btn);
+  var nls=$('rowsNilai').querySelectorAll('.nl');
+  var items=siswa.map(function(s,i){return{nis:s.nis,nama:s.nama,nilai:nls[i]?nls[i].value:''};});
+  kirim('saveNilai',{action:'saveNilai',tanggal:$('inpTgl').value,kelas:$('selKelas').value,jenis:$('selJenis').value,keterangan:$('inpKet').value,items:items},btn);
 }
 function simpanPerilaku(btn){
-  var ks=document.querySelectorAll('#rowsPerilaku .pk');
-  var ps=document.querySelectorAll('#rowsPerilaku .pp');
-  var cs=document.querySelectorAll('#rowsPerilaku .pc');
-  kirim('savePerilaku',{action:'savePerilaku',tanggal:$('inpTanggal').value,kelas:$('selKelas').value,
-    items:siswa.map(function(s,i){return{nis:s.nis,nama:s.nama,kategori:ks[i]?ks[i].value:'-',poin:ps[i]?ps[i].value:'',catatan:cs[i]?cs[i].value:''};})},btn);
+  var ks=$('rowsPerilaku').querySelectorAll('.pk');
+  var ps=$('rowsPerilaku').querySelectorAll('.pp');
+  var cs=$('rowsPerilaku').querySelectorAll('.pc');
+  var items=siswa.map(function(s,i){return{nis:s.nis,nama:s.nama,kategori:ks[i]?ks[i].value:'-',poin:ps[i]?ps[i].value:'',catatan:cs[i]?cs[i].value:''};});
+  kirim('savePerilaku',{action:'savePerilaku',tanggal:$('inpTgl').value,kelas:$('selKelas').value,items:items},btn);
 }
 function muatRekap(){
-  pesan('Menghitung rekap...');
+  pesan('Menghitung rekap...','inf');
   api('getRekap&kelas='+encodeURIComponent($('selKelas').value)+'&dari='+$('inpDari').value+'&sampai='+$('inpSampai').value)
   .then(function(rows){
-    var html='<tr><th>NIS</th><th>Nama</th><th>H</th><th>S</th><th>I</th><th>A</th><th>%Hadir</th><th>Rata UH</th><th>Rata Tugas</th><th>Rata</th><th>Poin+</th><th>Poin-</th><th>Catatan</th></tr>';
+    var html='<tr><th>NIS</th><th>Nama</th><th>H</th><th>S</th><th>I</th><th>A</th><th>% Hadir</th><th>Rata UH</th><th>Rata Tugas</th><th>Rata</th><th>Poin+</th><th>Poin−</th><th>Catatan</th></tr>';
     rows.forEach(function(r){
-      var pct=r.total?Math.round(r.hadir/r.total*100):'';
-      html+='<tr><td>'+esc(r.nis)+'</td><td class="l">'+esc(r.nama)+'</td><td>'+r.H+'</td><td>'+r.S+'</td><td>'+r.I+'</td><td>'+r.A+'</td><td>'+pct+'</td><td>'+r.uh+'</td><td>'+r.tg+'</td><td>'+r.semua+'</td><td>'+r.poinPos+'</td><td>'+r.poinNeg+'</td><td>'+r.catatan+'</td></tr>';
+      var pct=r.total?Math.round(r.hadir/r.total*100):'—';
+      var bc=typeof pct==='number'?(pct>=80?'bdg bh':'bdg bw'):'';
+      html+='<tr><td>'+esc(r.nis)+'</td><td class="l">'+esc(r.nama)+'</td><td>'+r.H+'</td><td>'+r.S+'</td><td>'+r.I+'</td><td>'+r.A+'</td><td>'+(bc?'<span class="'+bc+'">'+pct+'%</span>':pct)+'</td><td>'+(r.uh||'—')+'</td><td>'+(r.tg||'—')+'</td><td>'+(r.semua||'—')+'</td><td>'+r.poinPos+'</td><td>'+r.poinNeg+'</td><td>'+r.catatan+'</td></tr>';
     });
-    $('tblRekap').innerHTML=html; pesan(rows.length+' siswa direkap');
-  }).catch(function(e){ pesan(e.message,true); });
+    $('tblRekap').innerHTML=html;pesan(rows.length+' siswa direkap');
+  }).catch(function(e){pesan(e.message,'er');});
 }
-
-window.onload=function(){
-  var saved=localStorage.getItem('guru_token');
-  if(saved){ accessToken=saved; mulaiApp(); }
-};
+function kirimEmail(btn){
+  if(!$('tblRekap').querySelector('tr td')){pesan('Tampilkan rekap dulu sebelum mengirim','er');return;}
+  var ot=btn.textContent;btn.disabled=true;btn.textContent='Mengirim...';
+  api('kirimRekap',{action:'kirimRekap',email:uem,kelas:$('selKelas').value,dari:$('inpDari').value,sampai:$('inpSampai').value})
+  .then(function(){btn.disabled=false;btn.textContent=ot;pesan('Rekap dikirim ke '+uem);})
+  .catch(function(e){btn.disabled=false;btn.textContent=ot;pesan(e.message,'er');});
+}
+function showPg(p){
+  ['absen','nilai','perilaku','rekap'].forEach(function(k){
+    var cap=k.charAt(0).toUpperCase()+k.slice(1);
+    $('pg'+cap).classList.toggle('on',k===p);
+    $('n'+cap).classList.toggle('on',k===p);
+  });
+  closeSb();
+}
+function openSb(){$('sb').classList.add('open');$('ov').classList.add('show');}
+function closeSb(){$('sb').classList.remove('open');$('ov').classList.remove('show');}
+window.onload=function(){var s=localStorage.getItem('gt');if(s){tok=s;mulaiApp();}};
 </script>
 </body>
 </html>
